@@ -301,7 +301,7 @@ def find_ind(array, value, peri=None, ascending=1, above=True):
     return index, array[index]
 
 
-deg2m = 6271e3 * np.pi / 180
+deg2m = 6371e3 * np.pi / 180
 
 
 def find_ind_h(lons, lats, tree, h_shape):

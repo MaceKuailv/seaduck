@@ -19,7 +19,7 @@ from seaduck.utils import (
     to_180,
 )
 
-DEG2M = 6271e3 * np.pi / 180
+DEG2M = 6371e3 * np.pi / 180
 
 
 uvkernel = np.array([[0, 0], [1, 0], [0, 1]])

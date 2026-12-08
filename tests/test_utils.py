@@ -51,6 +51,17 @@ def test_spherical2cartesian(lat, lon):
     assert np.isclose(X**2 + Y**2 + Z**2, 6371.0**2)
 
 
+def test_deg2m_matches_earth_radius():
+    R = 6371e3
+    assert np.isclose(sd.utils.deg2m, R * np.pi / 180)
+    assert np.isclose(sd.lagrangian.DEG2M, sd.utils.deg2m)
+    x, y, z = sd.utils.spherical2cartesian(0.0, 0.0)
+    x1, y1, z1 = sd.utils.spherical2cartesian(1.0, 0.0)
+    chord = np.sqrt((x1 - x) ** 2 + (y1 - y) ** 2 + (z1 - z) ** 2) * 1e3
+    arc = 2 * R * np.arcsin(chord / (2 * R))
+    assert np.isclose(arc, sd.utils.deg2m)
+
+
 def test_local_to_latlon():
     u = 1
     v = 0.618
