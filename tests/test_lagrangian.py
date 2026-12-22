@@ -78,6 +78,16 @@ def test_to_list_of_time(p):
         assert sd.get_masks.which_not_stuck(p).all()
 
 
+def test_to_list_of_time_without_in_between(p):
+    stops, raw = p.to_list_of_time(
+        normal_stops=normal_stops[1:],
+        update_stops=[normal_stops[2] + 3600.0],
+        return_in_between=False,
+    )
+    assert np.allclose(stops, normal_stops[1:])
+    assert np.allclose([r.t[0] for r in raw], normal_stops[1:])
+
+
 def test_subset_update(p):
     np.random.seed(0)
     which = np.random.randint(1, size=p.N, dtype=bool)

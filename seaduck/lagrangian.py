@@ -894,17 +894,14 @@ class Particle(Position):
                 else:
                     self.update_uvw_array()
                     self.get_u_du()
-                if return_in_between:
-                    if dump_filename:
-                        store_lists(self, dump_filename + timestr, **store_kwarg)
-                    else:
-                        to_return.append(self.deepcopy())
-            else:
+            if return_in_between or not update[i]:
                 if dump_filename:
                     store_lists(self, dump_filename + timestr, **store_kwarg)
                 else:
                     to_return.append(self.deepcopy())
             if self.save_raw:
                 self.empty_lists()
+        if not return_in_between:
+            stops = tuple(tl for tl, up in zip(stops, update) if not up)
         if not dump_filename:
             return stops, to_return
