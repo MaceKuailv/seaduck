@@ -790,8 +790,12 @@ class Particle(Position):
                 # record those who cross the wall
                 sub.note_taking(int_todo, stamp=7)
 
-        if i == self.max_iteration - 1:
-            warnings.warn("maximum iteration count reached")
+        if len(int_todo) > 0:
+            warnings.warn(
+                f"maximum iteration count reached: {len(int_todo)} particles "
+                f"were up to {np.max(np.abs(tf_used)):.3g} s short of t_stop "
+                "and have their time set to t_stop anyway"
+            )
         self.t = np.ones(self.N) * t_stop
         if self.ocedata.readiness["time"]:
             before_first = self.t < self.ocedata.time_midp[0]
