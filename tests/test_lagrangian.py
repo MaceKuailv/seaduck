@@ -1,3 +1,5 @@
+import warnings
+
 import numpy as np
 import pytest
 
@@ -207,7 +209,14 @@ def test_get_vol(od):
 def test_maxiteration(ecco_p):
     ecco_p.max_iteration = 1
     delattr(ecco_p, "px")
-    with pytest.warns(UserWarning):
+    with pytest.warns(UserWarning, match="particles were up to"):
+        ecco_p.to_next_stop(tf)
+
+
+def test_no_maxiteration_warning_when_finished(ecco_p):
+    ecco_p.max_iteration = 10000
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
         ecco_p.to_next_stop(tf)
 
 
